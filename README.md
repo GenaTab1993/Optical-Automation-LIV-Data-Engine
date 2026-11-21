@@ -73,7 +73,7 @@ Following a safe sweep termination, the telemetry arrays are ingested into a **P
 
 The final visualization panel executes deep signal tracing by compiling a synchronized dual-plot layout displaying the master LIV sweep profile alongside an integrated **Residuals Analysis** matrix to detect localized microstructural material failures.
 
-*   **Core Automation Engine:** `smu_liv_sweep_analytics.py`
+*   **Modular Automation Engine & CI:** `liv_engine.py`, `tests/test_liv_engine.py` (PyTest), and `.github/workflows/ci.yml`
 *   **Pipeline Architecture Layout:** `architecture_flow.txt`
 *   **Core Analytics Graphic Output:**
 
@@ -87,7 +87,8 @@ The final visualization panel executes deep signal tracing by compiling a synchr
 *   **Data Science Infrastructure:** NumPy (Vectorized coordinate matrices), Pandas (Relational structures), SciPy (Least-squares optimization engines)
 *   **Visualization Layer:** Matplotlib (LaTeX-integrated vector graphics engine deployed at `dpi=300`)
 *   **Communication Protocol Standard:** IEEE-488.2 / SCPI Architecture
-*   **Simulation Simulation Environments:** Ansys Zemax OpticStudio & Analog Devices LTspice (v26.0.2)
+*   **Simulation Environments:** Ansys Zemax OpticStudio & Analog Devices LTspice (v26.0.2)
+
 
 ## License
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
