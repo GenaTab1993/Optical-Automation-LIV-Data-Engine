@@ -92,3 +92,11 @@ The final visualization panel executes deep signal tracing by compiling a synchr
 
 ## License
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+## Hardware-in-the-Loop (HIL) Real Sensor Integration (`Raspberry Pi 3B+` + `BME280`)
+
+To bridge benchtop simulation with physical laboratory telemetry, `hil_bme280_telemetry.py` ingests 120 seconds of real-time I2C sensor logs (`data/bme280_live_telemetry.csv`) acquired from a **Bosch BME280** (`0x77`) and **Raspberry Pi 3B+ SoC**:
+
+- **Thread 3 Real-Hardware Interlock:** Validates actual SoC peak temperature (`42.99 °C`) and undervoltage flags (`False`) against the **45.0 °C** emergency cutoff ceiling.
+- **Thermal L-I-V Normalization:** Compensates measured laser diode threshold current ($I_{th}$) for real ambient drift (`24.429 °C` -> `25.0 °C` reference) via the Pankove exponential relation ($T_0 = 85\text{ K}$).
+- **Companion Hardware Repository:** [bme280-telemetry-validator](https://github.com/GenaTab1993/bme280-telemetry-validator)
